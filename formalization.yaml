@@ -1,0 +1,267 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Certified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes (with MiR Safe-Corridor Theorem)"
+  description: >-
+    Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
+    Houlberg establishing exact rational Sum-of-Squares (SOS) and
+    proof-assistant kernel-verified C-IRIS certification for the canonical
+    6-DOF Universal Robots UR5e manipulator, simultaneously certifying both
+    quantitative 3D capsule collision clearance and uniform kinematic
+    singularity-freeness over a non-axis-aligned coupled 6-DOF stereographic
+    configuration-space polytope P (numerical angular volume 2.6144 rad^6,
+    +50.9% larger than the largest inscribed axis-aligned box, computed
+    outside Lean). The formalization defines the official nominal UR5e
+    Denavit-Hartenberg 4x4 homogeneous transformations, an idealized 8-capsule
+    link envelope model incorporating official ROS ur_description lateral
+    shoulder/forearm offsets (0.1380 m and 0.0070 m) with representative link
+    radii (75/60/55/45 mm), and the exact 6x6 geometric Jacobian directly via
+    Mathlib Matrix.det; proves the exact 3-factor UR5e Jacobian determinant
+    identity; verifies 9 sparse exact-integer Putinar/Schmuedgen SOS
+    certificates (up to 5 variables, 32x32 Gram blocks) inside the Lean kernel
+    via a scaled integer Cholesky approximation with an exact integer
+    diagonal-dominance check on the symmetric residual (E = S2 * W - DEN *
+    R * R^T) in CholeskyNat and
+    multivariate Kronecker substitution (KroneckerMV); certifies quantitative
+    Euclidean clearance against a workbench table (>= 0.10 m for all 7 mobile
+    capsules k != 0), rear operator safety screen (>= 0.01 m for all 8
+    capsules), and 3D overhead vision-camera box (>= 0.01 m for all 8 capsules
+    via a configuration-dependent rotating C-IRIS plane) together with
+    |det J_UR5e(theta)| >= 26/1000 = 0.026 m^3; proves formally via an
+    explicit 2-point rational witness that no single configuration-independent
+    hyperplane separates the swept tool flange from the 3D overhead camera box
+    over all of P; and proves a companion MiR bounded-curvature safe-corridor
+    theorem. Zero sorry in Solution, zero native_decide, zero floating-point
+    arithmetic, and standard axioms only.
+  authors:
+    - "Anders Houlberg"
+  license: "CC-BY-NC-SA-4.0"
+  responsible_maintainers:
+    - "Anders Houlberg"
+
+classification:
+  arxiv:
+    - "cs.RO"
+    - "math.OC"
+    - "cs.LO"
+  msc2020:
+    - "70B15"
+    - "90C22"
+    - "68V15"
+
+sources:
+  - title: "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Kernel-Verified Joint Collision-Free and Singularity-Free 6-DOF Robot Motion Polytopes"
+    authors:
+      - "Anders Houlberg"
+    type: "original-proof"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Original formalization and companion manuscript by Anders Houlberg
+      (ORCID 0009-0001-5943-3957, Ainders Math Lab, Copenhagen) introducing
+      exact rational-SOS and Lean 4.36.0 kernel-verified joint collision-free
+      and singularity-free 6-DOF UR5e C-IRIS polytope certification, single
+      static-plane impossibility over PolytopeP, and the companion MiR
+      bounded-curvature safe-corridor theorem.
+  - title: "Finding and Optimizing Certified, Collision-Free Regions in Configuration Space for Robot Manipulators"
+    authors:
+      - "Alexandre Amice"
+      - "Hongkai Dai"
+      - "Peter Werner"
+      - "Annan Zhang"
+      - "Russ Tedrake"
+    id: "arXiv:2205.03690"
+    type: "paper"
+    location: "https://arxiv.org/abs/2205.03690"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      WAFR 2022 / Springer Algorithmic Foundations of Robotics XV
+      (DOI: 10.1007/978-3-031-21090-7_20). Introduces floating-point SDP/SOS
+      C-IRIS in stereographic tangent configuration space.
+  - title: "Certified polyhedral decompositions of collision-free configuration space"
+    authors:
+      - "Hongkai Dai"
+      - "Alexandre Amice"
+      - "Peter Werner"
+      - "Annan Zhang"
+      - "Russ Tedrake"
+    id: "arXiv:2302.12219"
+    type: "paper"
+    location: "https://arxiv.org/abs/2302.12219"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: >-
+      International Journal of Robotics Research (IJRR), 2023
+      (DOI: 10.1177/02783649231201437). Benchmarks C-IRIS on articulated
+      manipulators using numerical floating-point SDP solvers.
+  - title: "DH parameters for calculations of kinematics and dynamics (UR5e nominal parameters)"
+    authors:
+      - "Universal Robots A/S"
+    id: "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/"
+    type: "other"
+    location: "https://www.universal-robots.com/articles/ur/application-installation/dh-parameters-for-calculations-of-kinematics-and-dynamics/"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Official Universal Robots nominal standard Denavit-Hartenberg parameters for the UR5e."
+  - title: "Universal_Robots_ROS2_Description (UR5e physical_parameters.yaml)"
+    authors:
+      - "Universal Robots A/S"
+    id: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/humble/config/ur5e/physical_parameters.yaml"
+    type: "other"
+    location: "https://github.com/UniversalRobots/Universal_Robots_ROS2_Description/blob/humble/config/ur5e/physical_parameters.yaml"
+    relationship: "background"
+    author_endorsement: "not-contacted"
+    note: "Official ROS 2 UR5e lateral shoulder (0.138 m) and elbow/forearm (0.007 m) offsets."
+
+related_formalizations:
+  - id: "https://github.com/joangorting/ainders-tetrahedron-translative-palomar/commit/ddef4fb033bf03bdf1c40950f9eba33886c5857e"
+    relationship: "adapts"
+    note: >-
+      Adapts Tet/CholeskyNat.lean (pure-Nat signed-magnitude PSD checker via
+      scaled integer Cholesky approximation with exact integer
+      diagonal-dominance check on the symmetric residual E = S2 * W - DEN *
+      R * R^T, namespace substituted from Tet to
+      SoundCIRIS) from the author's earlier Lean 4.36.0 formalization of 3D
+      regular tetrahedron translative packing bounds (Anders Houlberg, 2026). All UR5e kinematics, Jacobian determinant,
+      multivariate Kronecker substitution, separating-plane geometry, MiR
+      corridor, and SOS certificate modules were developed freshly for this
+      repository.
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity CLI"
+      models:
+        - "Google Gemini (Antigravity CLI, Neon; exact internal build ID not exposed by runtime)"
+      tool_setup: >-
+        Orchestration, prior-art audit, Clarabel SOS synthesis and exact
+        integer Cholesky rounding, Lean 4.36.0 formalization assembly, and
+        local multi-kernel verification harness directed by Anders Houlberg.
+    - method: "agent"
+      framework: "Claude Code CLI"
+      models:
+        - "claude-opus-5-6"
+      tool_setup: >-
+        Kinematics/SOS proof-architecture consultation, Lean 4.36.0 drafting
+        of KroneckerMV and JacobianDet, and isolated zero-prior-context
+        automated pre-submission hostile audits on read-only staged snapshots
+        run outside this frozen source manifest. Because claude-opus-5-6 also
+        assisted during drafting, separation within Claude runs is between
+        isolated zero-prior-context invocations.
+    - method: "agent"
+      framework: "Codex CLI"
+      models:
+        - "gpt-6.3-astra"
+      tool_setup: >-
+        Independent cross-family zero-prior-context automated pre-submission
+        hostile sign-off audit (reasoning effort xhigh, read-only sandbox) on
+        a frozen read-only staged snapshot outside this source manifest.
+  notes: >-
+    Directed, supervised, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen).
+    All 19 SoundCIRIS modules compile cleanly on Lean 4.36.0 and Mathlib
+    v4.36.0 with zero sorry in Solution, zero native_decide/ofReduceBool/
+    unsafe/partial/extern, zero floating-point arithmetic, and standard
+    axioms only [propext, Classical.choice, Quot.sound].
+
+status:
+  scope: >-
+    Proves SoundCIRIS.ur5e_sound_ciris_certified (quantitative 3D Euclidean
+    clearance for all 7 mobile capsules k != 0 above O_table >= 0.10 m, all
+    8 idealized capsules from O_wall >= 0.01 m, all 8 idealized capsules from
+    O_cam >= 0.01 m, and uniform nonsingularity |det J_UR5e(theta)| >=
+    26/1000 over the coupled 6-DOF polytope PolytopeP),
+    SoundCIRIS.no_static_plane_for_cam (no single configuration-independent
+    separating hyperplane separates the swept tool flange from O_cam over
+    all of PolytopeP), and SoundCIRIS.mir_bounded_curvature_corridor
+    (sufficient analytical safe-corridor envelope for bounded-curvature
+    mobile robots). The only sorry stubs are the three challenge declarations
+    in Challenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+  main_results:
+    - declaration: "SoundCIRIS.ur5e_sound_ciris_certified"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "SoundCIRIS.no_static_plane_for_cam"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+    - declaration: "SoundCIRIS.mir_bounded_curvature_corridor"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Quot.sound"
+        - "Classical.choice"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    The shared definition block in SoundCIRIS/Defs.lean matches Challenge.lean
+    verbatim (only file headers, comments, and theorem declarations differ).
+    Statement and definition correspondence is checked independently by
+    (1) lake comparator comparing exported Challenge.lean and Solution.lean
+    declarations and dependency closures, and (2) an external sibling script
+    Fidelity.lean proving definitional equality by rfl against an embedded
+    copy of Challenge.lean. The UR5e kinematic model uses official nominal
+    manufacturer standard Denavit-Hartenberg parameters and ROS ur_description
+    lateral shoulder/forearm offsets (0.1380 m and 0.0070 m) with
+    representative idealized capsule radii (75/60/55/45 mm); formal CAD mesh
+    containment, per-unit factory calibration deltas (which Universal Robots documents can
+    produce centimeter-scale positioning errors and which cannot be remedied
+    for the Jacobian bound by radius inflation alone, requiring re-synthesis
+    and re-verification with unit-specific calibrated DH parameters for
+    physical deployment), and self-collision
+    between non-adjacent robot links are outside the stated theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "claude-opus-5-6 (Claude Code CLI zero-prior-context automated pre-submission audit; not external human peer review)"
+    - "gpt-6.3-astra (Codex CLI xhigh cross-family zero-prior-context automated pre-submission audit; not external human peer review)"
+  notes: >-
+    No external human peer review has been performed. Prior to release
+    candidate sign-off, this frozen source manifest undergoes isolated local
+    multi-kernel verification outside repo/ (fresh lake --wfail build, #print
+    axioms, leanchecker --fresh, 36-target Solution leanexport replayed by
+    nanoda_bin and con-ron --verified, local unsandboxed comparator
+    diagnostic with external_kernels={}, Fidelity.lean, and 6/6
+    positive/negative controls) together with isolated zero-prior-context
+    automated pre-submission audits by claude-opus-5-6 and gpt-6.3-astra
+    (xhigh) run on read-only staged snapshots outside this frozen source
+    manifest. This v1.0.0 release keeps all 21 Lean files and build configuration
+    byte-identical to audited RC1 while applying non-Lean metadata/README
+    clarifications. Palomar's own sandboxed comparator and independent
+    checks run separately during submission verification.
+
+alignment:
+  namespace: "SoundCIRIS"
+  statements:
+    - source: "Joint quantitative collision-free (O_table >= 0.10 m for k != 0, O_wall >= 0.01 m, O_cam >= 0.01 m) and singularity-free (|det J_UR5e| >= 0.026 m^3) 6-DOF UR5e C-space polytope PolytopeP"
+      lean: "SoundCIRIS.ur5e_sound_ciris_certified"
+      module: "Solution"
+      status: "proved"
+    - source: "Impossibility of any single configuration-independent separating hyperplane between swept UR5e tool flange and 3D overhead vision-camera box O_cam over all of PolytopeP"
+      lean: "SoundCIRIS.no_static_plane_for_cam"
+      module: "Solution"
+      status: "proved"
+    - source: "Sufficient bounded-curvature lateral deviation safe-corridor envelope for arc-length parameterized autonomous mobile robots (MiR class)"
+      lean: "SoundCIRIS.mir_bounded_curvature_corridor"
+      module: "Solution"
+      status: "proved"

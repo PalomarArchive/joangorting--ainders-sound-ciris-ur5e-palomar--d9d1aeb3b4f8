@@ -1,0 +1,28 @@
+name = "sound_ciris_ur5e"
+version = "0.1.0"
+description = "Exact rational-SOS and Lean 4.36.0 kernel-verified collision-free and singularity-free 6-DOF UR5e C-IRIS polytopes and MiR safe-corridor certification"
+license = "CC-BY-NC-SA-4.0"
+keywords = ["robotics", "c-iris", "ur5e", "sum-of-squares", "formal-verification", "kinematics"]
+defaultTargets = ["SoundCIRIS", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "SoundCIRIS"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

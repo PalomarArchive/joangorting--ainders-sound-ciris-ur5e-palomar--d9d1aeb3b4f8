@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "SoundCIRIS.ur5e_sound_ciris_certified",
+    "SoundCIRIS.no_static_plane_for_cam",
+    "SoundCIRIS.mir_bounded_curvature_corridor"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}
