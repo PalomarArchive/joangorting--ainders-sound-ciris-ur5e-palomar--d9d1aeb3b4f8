@@ -7,25 +7,22 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
-public import Mathlib.Analysis.Calculus.Deriv.Basic
 
 /-!
-# Challenge: Sound C-IRIS — Exact Rational-SOS & Pure Lean v4.36.0 Certified Joint Collision-Free + Singularity-Free 6-DOF UR5e Motion Polytope & MiR Safe Corridor
+# Challenge: Sound C-IRIS — Exact Rational-SOS & Pure Lean v4.36.0 Certified Joint Collision-Free + Singularity-Free 6-DOF UR5e Motion Polytope
 
 Defines:
-1. Canonical Universal Robots UR5e standard Denavit–Hartenberg kinematics, physical 8-capsule
+1. Canonical Universal Robots UR5e standard Denavit–Hartenberg kinematics, idealized 8-capsule
    link model (including official ROS `ur_description` lateral offsets), and exact `6 × 6`
    geometric Jacobian `ur5eJacobian`.
 2. Non-axis-aligned coupled 6-DOF stereographic C-space polytope `PolytopeP ⊂ ℝ⁶` and three
    3D workcell obstacles (`O_table`, `O_wall`, `O_cam`).
-3. Three formal theorem challenges:
+3. Two formal theorem challenges:
    - `ur5e_sound_ciris_certified`: joint quantitative collision clearance against all three
      obstacles AND uniform singularity-freeness `|(ur5eJacobian θ).det| ≥ 26/1000`.
    - `no_static_plane_for_cam`: formal proof that no static separating hyperplane separates
      the swept UR5e tool flange from `O_cam` over all of `PolytopeP` (ruling out any single
      configuration-independent planar certificate without subdividing `PolytopeP`).
-   - `mir_bounded_curvature_corridor`: exact Odense Robotics MiR bounded-curvature mobile-robot
-     safe-corridor theorem.
 -/
 
 @[expose] public section
@@ -195,16 +192,6 @@ theorem no_static_plane_for_cam :
     ¬ ∃ (a : E3) (b : ℝ),
         (∀ s ∈ PolytopeP, 0 < inner ℝ a (ur5eOrigin (thetaOfS s) 6) + b) ∧
         (∀ y ∈ O_cam, inner ℝ a y + b ≤ 0) := by
-  sorry
-
-/-- Main Challenge 3: Companion Odense Robotics MiR bounded-curvature safe corridor theorem. -/
-theorem mir_bounded_curvature_corridor
-    {L κ R w : ℝ} (hL : 0 ≤ L) (hκ : 0 ≤ κ)
-    (y φ : ℝ → ℝ)
-    (hy : ∀ t ∈ Set.Icc (0 : ℝ) L, HasDerivAt y (Real.sin (φ t)) t)
-    (hφ : ∀ t ∈ Set.Icc (0 : ℝ) L, |φ t - φ 0| ≤ κ * t)
-    (hsafe : |y 0| + L * |Real.sin (φ 0)| + κ * L ^ 2 / 2 + R ≤ w) :
-    ∀ t ∈ Set.Icc (0 : ℝ) L, ∀ py : ℝ, |py - y t| ≤ R → |py| ≤ w := by
   sorry
 
 end SoundCIRIS

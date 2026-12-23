@@ -2,7 +2,7 @@
 version: "v0.4"
 
 project:
-  name: "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Certified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes (with MiR Safe-Corridor Theorem)"
+  name: "Sound C-IRIS: Exact Rational-SOS and Lean 4.36.0 Certified Joint Collision-Free and Singularity-Free 6-DOF UR5e Motion Polytopes"
   description: >-
     Self-contained Lean 4.36.0 and Mathlib v4.36.0 formalization by Anders
     Houlberg establishing exact rational Sum-of-Squares (SOS) and
@@ -31,8 +31,7 @@ project:
     |det J_UR5e(theta)| >= 26/1000 = 0.026 m^3; proves formally via an
     explicit 2-point rational witness that no single configuration-independent
     hyperplane separates the swept tool flange from the 3D overhead camera box
-    over all of P; and proves a companion MiR bounded-curvature safe-corridor
-    theorem. Zero sorry in Solution, zero native_decide, zero floating-point
+    over all of P. Zero sorry in Solution, zero native_decide, zero floating-point
     arithmetic, and standard axioms only.
   authors:
     - "Anders Houlberg"
@@ -61,9 +60,8 @@ sources:
       Original formalization and companion manuscript by Anders Houlberg
       (ORCID 0009-0001-5943-3957, Ainders Math Lab, Copenhagen) introducing
       exact rational-SOS and Lean 4.36.0 kernel-verified joint collision-free
-      and singularity-free 6-DOF UR5e C-IRIS polytope certification, single
-      static-plane impossibility over PolytopeP, and the companion MiR
-      bounded-curvature safe-corridor theorem.
+      and singularity-free 6-DOF UR5e C-IRIS polytope certification, and single
+      static-plane impossibility over PolytopeP.
   - title: "Finding and Optimizing Certified, Collision-Free Regions in Configuration Space for Robot Manipulators"
     authors:
       - "Alexandre Amice"
@@ -125,8 +123,7 @@ related_formalizations:
       R * R^T, namespace substituted from Tet to
       SoundCIRIS) from the author's earlier Lean 4.36.0 formalization of 3D
       regular tetrahedron translative packing bounds (Anders Houlberg, 2026). All UR5e kinematics, Jacobian determinant,
-      multivariate Kronecker substitution, separating-plane geometry, MiR
-      corridor, and SOS certificate modules were developed freshly for this
+      multivariate Kronecker substitution, separating-plane geometry, and SOS certificate modules were developed freshly for this
       repository.
 
 automation:
@@ -173,12 +170,10 @@ status:
     8 idealized capsules from O_wall >= 0.01 m, all 8 idealized capsules from
     O_cam >= 0.01 m, and uniform nonsingularity |det J_UR5e(theta)| >=
     26/1000 over the coupled 6-DOF polytope PolytopeP),
-    SoundCIRIS.no_static_plane_for_cam (no single configuration-independent
-    separating hyperplane separates the swept tool flange from O_cam over
-    all of PolytopeP), and SoundCIRIS.mir_bounded_curvature_corridor
-    (sufficient analytical safe-corridor envelope for bounded-curvature
-    mobile robots). The only sorry stubs are the three challenge declarations
-    in Challenge.lean.
+    and SoundCIRIS.no_static_plane_for_cam (no single
+    configuration-independent separating hyperplane separates the swept tool
+    flange from O_cam over all of PolytopeP). The only sorry stubs are the
+    two challenge declarations in Challenge.lean.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -195,14 +190,6 @@ status:
         - "Classical.choice"
       comparator_config: "comparator.json"
     - declaration: "SoundCIRIS.no_static_plane_for_cam"
-      file: "Solution.lean"
-      sorry_count: 0
-      axioms:
-        - "propext"
-        - "Quot.sound"
-        - "Classical.choice"
-      comparator_config: "comparator.json"
-    - declaration: "SoundCIRIS.mir_bounded_curvature_corridor"
       file: "Solution.lean"
       sorry_count: 0
       axioms:
@@ -245,9 +232,11 @@ review:
     positive/negative controls) together with isolated zero-prior-context
     automated pre-submission audits by claude-opus-5-6 and gpt-6.3-astra
     (xhigh) run on read-only staged snapshots outside this frozen source
-    manifest. This v1.0.0 release keeps all 21 Lean files and build configuration
-    byte-identical to audited RC1 while applying non-Lean metadata/README
-    clarifications. Palomar's own sandboxed comparator and independent
+    manifest. This v1.0.1 release scopes Challenge.lean, Solution.lean,
+    comparator.json, formalization.yaml, and README.md strictly to the two
+    flagship UR5e theorems (omitting the auxiliary MiR corridor lemma from
+    Comparator selection while keeping all 18 UR5e proof and certificate
+    modules under SoundCIRIS/ byte-identical to audited RC1). Palomar's own sandboxed comparator and independent
     checks run separately during submission verification.
 
 alignment:
@@ -259,9 +248,5 @@ alignment:
       status: "proved"
     - source: "Impossibility of any single configuration-independent separating hyperplane between swept UR5e tool flange and 3D overhead vision-camera box O_cam over all of PolytopeP"
       lean: "SoundCIRIS.no_static_plane_for_cam"
-      module: "Solution"
-      status: "proved"
-    - source: "Sufficient bounded-curvature lateral deviation safe-corridor envelope for arc-length parameterized autonomous mobile robots (MiR class)"
-      lean: "SoundCIRIS.mir_bounded_curvature_corridor"
       module: "Solution"
       status: "proved"
